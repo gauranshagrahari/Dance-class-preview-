@@ -1,1112 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1a0a00">
-<title>NRITYA — Dance Academy · Mumbai</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tiro+Devanagari+Hindi:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --maroon:#6b0f1a;
-  --deep-maroon:#3d0509;
-  --saffron:#e8751a;
-  --gold:#d4a017;
-  --bright-gold:#f0c040;
-  --turmeric:#c8830a;
-  --cream:#fdf3e3;
-  --ivory:#faf6ee;
-  --sand:#e8d5b0;
-  --text:#5c3d1e;
-  --muted:#9c7a56;
-  --black:#0f0500;
-  --deep:#180b02;
-  --card:#1e0f04;
-}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--sand);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{-webkit-tap-highlight-color:transparent}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1f0e00">
+  <title>NRITYA · evolution of dance</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --deep-umber: #1a0c04;
+      --warm-maroon: #7f1a1a;
+      --saffron-fire: #f97316;
+      --gold-richer: #eab308;
+      --old-gold: #b8860b;
+      --cream-soft: #fef3e2;
+      --sand-light: #f5e6d3;
+      --muted-gold: #c2a25b;
+      --text-dark: #2d1f12;
+      --glass-bg: rgba(255, 240, 230, 0.08);
+      --card-bg: #2a1a0e;
+      --shadow-rich: 0 20px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(218,165,32,0.15);
+    }
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:#120a04;
+      color:var(--sand-light);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+    html{scroll-behavior:smooth}
+    ::selection{background:var(--saffron-fire);color:#1a0c04}
 
-/* ═══ DECORATIVE SVG PATTERNS ═══ */
-.mandala-bg{
-  position:absolute;pointer-events:none;opacity:.06;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23d4a017' stroke-width='1'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23d4a017' stroke-width='.7'/%3E%3Ccircle cx='60' cy='60' r='25' fill='none' stroke='%23d4a017' stroke-width='.5'/%3E%3Cpath d='M60 5 L63 55 L60 115 L57 55 Z' fill='none' stroke='%23d4a017' stroke-width='.6'/%3E%3Cpath d='M5 60 L55 57 L115 60 L55 63 Z' fill='none' stroke='%23d4a017' stroke-width='.6'/%3E%3Cpath d='M18 18 L56 58 L102 102 L64 62 Z' fill='none' stroke='%23d4a017' stroke-width='.5'/%3E%3Cpath d='M102 18 L62 58 L18 102 L58 62 Z' fill='none' stroke='%23d4a017' stroke-width='.5'/%3E%3C/svg%3E");
-  background-size:120px 120px;
-}
-.border-ornament{
-  width:100%;height:8px;
-  background:linear-gradient(90deg,transparent,var(--gold),var(--saffron),var(--gold),transparent);
-  opacity:.7;
-}
-.divider{
-  display:flex;align-items:center;gap:12px;margin:14px 0;
-}
-.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.divider-line.r{background:linear-gradient(90deg,var(--gold),transparent)}
-.divider-diamond{
-  width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;
-}
+    /* --- animated background orbs --- */
+    .orb{
+      position:fixed;border-radius:50%;filter:blur(70px);z-index:-2;
+      animation: orbFloat 24s infinite alternate ease-in-out;
+    }
+    .orb1{width:60vw;height:60vw;background:rgba(200,80,0,0.2);top:-20vh;right:-10vw;animation-duration:28s}
+    .orb2{width:50vw;height:50vw;background:rgba(210,180,20,0.15);bottom:-10vh;left:-5vw;animation-duration:32s}
+    @keyframes orbFloat{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-5%,-5%) scale(1.1)}}
 
-/* ═══ NAV ═══ */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:300;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 22px;
-  background:rgba(15,5,0,.93);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(212,160,23,.18);
-}
-.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-icon{width:36px;height:36px;flex-shrink:0}
-.logo-text{display:flex;flex-direction:column;line-height:1}
-.logo-en{font-family:'Yeseva One',serif;font-size:1.3rem;color:var(--cream);letter-spacing:.1em}
-.logo-hi{font-family:'Tiro Devanagari Hindi',serif;font-size:.75rem;color:var(--gold);letter-spacing:.05em}
-.nav-right{display:flex;align-items:center;gap:10px}
-.nav-tel{font-size:.76rem;color:var(--gold);text-decoration:none;display:none}
-@media(min-width:540px){.nav-tel{display:inline}}
-.nav-cta{
-  font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--black);background:linear-gradient(135deg,var(--saffron),var(--gold));
-  padding:9px 18px;text-decoration:none;border-radius:2px;transition:opacity .2s;white-space:nowrap;
-  font-family:'DM Sans',sans-serif;
-}
-.nav-cta:hover{opacity:.88}
-.burger{background:none;border:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;gap:5px}
-.burger span{display:block;width:22px;height:2px;background:var(--cream);border-radius:2px;transition:.3s}
-.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(min-width:900px){.burger{display:none}}
-.desk-links{display:none;gap:26px}
-@media(min-width:900px){.desk-links{display:flex}}
-.desk-links a{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:400}
-.desk-links a:hover{color:var(--gold)}
-.mob-menu{display:none;position:fixed;inset:0;top:57px;background:rgba(10,3,0,.97);z-index:290;flex-direction:column;align-items:center;justify-content:center;gap:30px}
-.mob-menu.open{display:flex}
-.mob-menu a{font-family:'Yeseva One',serif;font-size:1.9rem;color:var(--cream);text-decoration:none;transition:color .2s}
-.mob-menu a:hover{color:var(--gold)}
+    /* --- lotus pattern overlay --- */
+    .pattern-lotus{
+      position:fixed;inset:0;opacity:0.03;pointer-events:none;z-index:-1;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 20 Q60 30 70 20 Q80 10 70 0 Q60-10 50 0 Q40-10 30 0 Q20 10 30 20 Q40 30 50 20Z' fill='none' stroke='%23eab308' stroke-width='0.8'/%3E%3Ccircle cx='50' cy='20' r='5' fill='%23eab308'/%3E%3C/svg%3E");
+      background-size:80px 80px;
+    }
 
-/* ═══════════════════════════
-   HERO — The Big One
-═══════════════════════════ */
-.hero{
-  position:relative;min-height:100svh;
-  display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;padding-top:57px;
-}
+    /* --- navigation (glass + gold) --- */
+    nav{
+      position:fixed;top:16px;left:16px;right:16px;z-index:300;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 24px;border-radius:60px;
+      background:rgba(10,4,0,0.8);backdrop-filter:blur(12px);
+      border:1px solid rgba(218,165,32,0.25);
+      box-shadow:0 10px 30px -10px black;
+      transition:0.3s;
+    }
+    .nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .lotus-svg{width:38px;height:38px;filter:drop-shadow(0 0 5px #eab308)}
+    .logo-text{font-family:'Yeseva One',serif;font-size:1.8rem;background:linear-gradient(135deg,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+    .logo-hindi{font-family:'Tiro Devanagari Hindi',serif;font-size:0.7rem;color:#eab308;letter-spacing:1px}
+    .nav-links{display:none;gap:24px}
+    @media(min-width:800px){.nav-links{display:flex}}
+    .nav-links a{color:#f5e6d3;text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:0.2s;font-weight:400}
+    .nav-links a:hover{color:#fbbf24;text-shadow:0 0 10px #f97316}
+    .nav-cta{
+      background:linear-gradient(135deg,#f97316,#eab308);
+      color:#120a04;border:none;border-radius:40px;padding:8px 22px;
+      font-weight:600;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;
+      cursor:pointer;transition:0.2s;box-shadow:0 0 15px #eab30866;
+    }
+    .nav-cta:hover{transform:scale(1.05);box-shadow:0 0 25px #f97316}
+    .burger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+    .burger span{width:22px;height:2px;background:#f5e6d3;border-radius:2px;transition:0.3s}
+    @media(min-width:800px){.burger{display:none}}
+    .mobile-menu{
+      position:fixed;inset:0;top:80px;background:rgba(10,4,0,0.97);backdrop-filter:blur(8px);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+      transform:translateY(-100%);transition:0.4s cubic-bezier(0.2,0.9,0.3,1);z-index:200;
+    }
+    .mobile-menu.open{transform:translateY(0)}
+    .mobile-menu a{font-family:'Yeseva One',serif;font-size:2.2rem;color:#f5e6d3;text-decoration:none}
+    .mobile-menu a:hover{color:#fbbf24}
 
-/* layered background */
-.hero-bg-base{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 60% 40%,#3d1205 0%,#1a0600 45%,#0a0200 100%);
-}
-.hero-pattern{
-  position:absolute;inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23d4a017' stroke-width='.4' opacity='.18'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='%23e8751a' stroke-width='.4' opacity='.15'/%3E%3C/svg%3E");
-  background-size:80px 80px;
-}
-.hero-photo-wrap{
-  position:absolute;inset:0;display:flex;
-}
-/* big hero image on right */
-.hero-main-img{
-  position:absolute;
-  right:0;top:0;bottom:0;
-  width:55%;
-  background:url('https://images.unsplash.com/photo-1604184927215-b83aeda759e5?w=900&q=85') center 20%/cover no-repeat;
-  mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.05) 10%, rgba(0,0,0,.7) 35%, black 70%);
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.05) 10%, rgba(0,0,0,.7) 35%, black 70%);
-  opacity:.75;
-}
-@media(max-width:700px){
-  .hero-main-img{width:100%;mask-image:linear-gradient(to top,rgba(0,0,0,.0) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.65) 70%,black 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.0) 0%,rgba(0,0,0,.2) 30%,rgba(0,0,0,.65) 70%,black 100%)}
-}
-/* warm left glow */
-.hero-glow{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 20% 60%,rgba(232,117,26,.22) 0%,transparent 55%),
-             radial-gradient(ellipse at 45% 80%,rgba(212,160,23,.10) 0%,transparent 40%);
-  pointer-events:none;
-}
-/* diya flickering lights */
-.diya{
-  position:absolute;border-radius:50%;pointer-events:none;
-  animation:flicker 2s ease-in-out infinite;
-}
-.diya1{width:80px;height:80px;background:radial-gradient(circle,rgba(255,160,0,.5) 0%,rgba(232,117,26,.2) 40%,transparent 70%);bottom:18%;right:30%;animation-delay:0s}
-.diya2{width:50px;height:50px;background:radial-gradient(circle,rgba(255,200,0,.4) 0%,rgba(255,140,0,.15) 50%,transparent 70%);bottom:30%;right:20%;animation-delay:.7s}
-.diya3{width:35px;height:35px;background:radial-gradient(circle,rgba(255,220,100,.35) 0%,transparent 70%);top:25%;right:55%;animation-delay:1.3s}
-@keyframes flicker{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(.92)}}
-
-/* content */
-.hero-content{
-  position:relative;z-index:5;
-  padding:60px 24px 40px;
-  max-width:640px;
-  animation:heroIn .9s .1s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes heroIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-@media(min-width:700px){.hero-content{padding:80px 52px 60px;max-width:700px}}
-@media(min-width:1060px){.hero-content{padding:80px 80px 60px}}
-
-.hero-tag{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:'Cormorant Garamond',serif;
-  font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:20px;font-weight:400;
-}
-.hero-tag::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.hero-tag-dot{width:5px;height:5px;background:var(--saffron);border-radius:50%;display:inline-block}
-
-/* Hindi sub-headline */
-.hero-hindi{
-  font-family:'Tiro Devanagari Hindi',serif;
-  font-size:clamp(1.1rem,3vw,1.5rem);
-  color:var(--saffron);
-  letter-spacing:.06em;
-  margin-bottom:10px;
-  opacity:.9;
-}
-h1{
-  font-family:'Yeseva One',serif;
-  font-size:clamp(3.2rem,9vw,6.5rem);
-  line-height:.92;color:var(--cream);
-  margin-bottom:6px;
-  text-shadow:0 4px 40px rgba(212,160,23,.2);
-}
-.h1-italic{
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;font-weight:300;
-  font-size:clamp(2.5rem,7.5vw,5.5rem);
-  color:var(--saffron);display:block;line-height:1.05;
-}
-.hero-ornament{
-  display:flex;align-items:center;gap:10px;margin:18px 0;
-}
-.orn-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(212,160,23,.6),transparent);max-width:120px}
-.orn-sym{font-size:1rem;color:var(--gold);opacity:.8}
-
-.hero-sub{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1rem,2.2vw,1.18rem);
-  font-style:italic;
-  color:var(--sand);line-height:1.8;max-width:440px;margin-bottom:36px;font-weight:300;
-  opacity:.9;
-}
-
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
-.btn-primary{
-  display:inline-block;padding:14px 32px;
-  font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-  text-decoration:none;border-radius:2px;transition:all .25s;white-space:nowrap;
-  font-family:'DM Sans',sans-serif;
-  background:linear-gradient(135deg,var(--saffron) 0%,var(--gold) 100%);
-  color:var(--black);
-  box-shadow:0 4px 24px rgba(232,117,26,.35);
-}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,117,26,.45)}
-.btn-secondary{
-  display:inline-block;padding:14px 32px;
-  font-size:.78rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;
-  text-decoration:none;border-radius:2px;transition:all .25s;white-space:nowrap;
-  font-family:'DM Sans',sans-serif;
-  border:1px solid rgba(212,160,23,.45);color:var(--cream);
-}
-.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
-
-/* Stats row */
-.hero-stats{
-  display:flex;gap:0;flex-wrap:nowrap;
-  animation:heroIn .9s .3s cubic-bezier(.16,1,.3,1) both;
-}
-.hero-stat{
-  padding:16px 20px;border-right:1px solid rgba(212,160,23,.15);
-  flex:1;min-width:0;
-}
-.hero-stat:last-child{border-right:none}
-.stat-n{font-family:'Yeseva One',serif;font-size:1.8rem;color:var(--cream);display:block;line-height:1}
-.stat-n span{font-size:1rem;color:var(--saffron)}
-.stat-l{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px}
-
-/* Scroll cue */
-.scroll-cue{
-  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
-  z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;
-  animation:fadeIn 1.5s 1.2s both;
-}
-@keyframes fadeIn{from{opacity:0}to{opacity:.7}}
-.scroll-cue span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.scroll-dot{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 1.6s ease-in-out infinite}
-@keyframes scrollPulse{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-
-/* floating dance style chips */
-.hero-chips{
-  position:absolute;right:24px;bottom:80px;z-index:5;
-  display:flex;flex-direction:column;gap:8px;
-  animation:heroIn .9s .5s cubic-bezier(.16,1,.3,1) both;
-}
-@media(max-width:700px){.hero-chips{display:none}}
-.chip{
-  font-family:'Cormorant Garamond',serif;
-  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--cream);background:rgba(15,5,0,.75);
-  border:1px solid rgba(212,160,23,.25);
-  padding:7px 16px;backdrop-filter:blur(8px);
-  display:flex;align-items:center;gap:8px;
-}
-.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--saffron);flex-shrink:0}
-
-/* ═══ MARQUEE ═══ */
-.marquee-strip{overflow:hidden;background:linear-gradient(90deg,var(--maroon),var(--deep-maroon) 50%,var(--maroon));padding:11px 0;border-top:1px solid rgba(212,160,23,.2);border-bottom:1px solid rgba(212,160,23,.2)}
-.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
-.m-item{font-family:'Cormorant Garamond',serif;font-size:.85rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sand);padding:0 24px;display:inline-flex;align-items:center;gap:24px;font-style:italic}
-.m-item::after{content:'✦';font-style:normal;color:var(--gold);font-size:.55rem}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ═══ SECTION BASE ═══ */
-.sec{padding:80px 22px;position:relative}
-@media(min-width:700px){.sec{padding:110px 44px}}
-@media(min-width:1060px){.sec{padding:120px 80px}}
-.sec-deep{background:var(--deep)}
-.sec-card{background:var(--card)}
-
-.eyebrow{
-  font-family:'Cormorant Garamond',serif;
-  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
-  color:var(--saffron);font-weight:400;
-  display:flex;align-items:center;gap:10px;margin-bottom:14px;
-}
-.eyebrow::before{content:'';width:24px;height:1px;background:var(--saffron)}
-h2{
-  font-family:'Yeseva One',serif;
-  font-size:clamp(2rem,5vw,3.2rem);
-  color:var(--cream);line-height:1.08;
-}
-h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--saffron);font-weight:300}
-
-/* ═══ VIDEO ═══ */
-.video-header{text-align:center;margin-bottom:44px}
-.video-header p{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:var(--muted);margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.75}
-.video-wrap{max-width:880px;margin:0 auto;border-radius:3px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(212,160,23,.12)}
-.video-player{position:relative;width:100%;aspect-ratio:16/9;background:#100500;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
-.v-thumb{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1604184927215-b83aeda759e5?w=1200&q=80') center/cover no-repeat;opacity:.45;transition:opacity .4s}
-.video-player:hover .v-thumb{opacity:.6}
-.v-grad{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,2,0,.55),rgba(10,2,0,.2))}
-.play-ring{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;animation:ringPulse 2s ease-in-out infinite}
-@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.4)}60%{box-shadow:0 0 0 20px rgba(212,160,23,0)}}
-.play-fill{width:60px;height:60px;background:linear-gradient(135deg,var(--saffron),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .25s}
-.video-player:hover .play-fill{transform:scale(1.08)}
-.play-tri{width:0;height:0;border-left:22px solid var(--black);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:4px}
-.v-badge{font-family:'Cormorant Garamond',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);background:linear-gradient(90deg,var(--saffron),var(--gold));display:inline-block;padding:4px 14px;position:absolute;bottom:18px;left:18px;z-index:2}
-.vmodal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.97);align-items:center;justify-content:center}
-.vmodal.open{display:flex}
-.vmodal-inner{width:min(900px,96vw);aspect-ratio:16/9;background:#000;position:relative}
-.vmodal iframe{width:100%;height:100%;border:0;display:block}
-.vclose{position:absolute;top:-38px;right:0;font-size:1.8rem;color:var(--cream);background:none;border:none;cursor:pointer;line-height:1;padding:4px}
-
-/* ═══ CLASSES ═══ */
-.class-grid{display:grid;gap:2px;grid-template-columns:1fr;margin-top:44px}
-@media(min-width:580px){.class-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:940px){.class-grid{grid-template-columns:repeat(3,1fr)}}
-.class-card{background:var(--card);padding:32px 24px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;border:1px solid transparent}
-.class-card:hover{transform:translateY(-4px);border-color:rgba(212,160,23,.2)}
-.cc-num{font-family:'Yeseva One',serif;font-size:4.5rem;color:rgba(212,160,23,.06);position:absolute;top:8px;right:12px;line-height:1;pointer-events:none;transition:color .3s}
-.class-card:hover .cc-num{color:rgba(212,160,23,.14)}
-.cc-hindi{font-family:'Tiro Devanagari Hindi',serif;font-size:.78rem;color:var(--saffron);margin-bottom:6px;opacity:.8}
-.cc-tag{font-family:'Cormorant Garamond',serif;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:400}
-.cc-name{font-family:'Yeseva One',serif;font-size:1.22rem;color:var(--cream);margin-bottom:11px;line-height:1.2}
-.cc-name em{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--saffron);font-weight:300}
-.cc-desc{font-size:.85rem;color:var(--muted);line-height:1.72;margin-bottom:20px;font-weight:300}
-.cc-foot{display:flex;gap:14px;border-top:1px solid rgba(212,160,23,.1);padding-top:14px}
-.cc-meta{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.cc-meta strong{color:var(--bright-gold);font-weight:400}
-
-/* ═══ GALLERY ═══ */
-.gallery-grid{display:grid;gap:4px;grid-template-columns:1fr 1fr;margin-top:44px}
-@media(min-width:580px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:860px){.gallery-grid{grid-template-columns:repeat(4,1fr)}}
-.g-item{position:relative;overflow:hidden;cursor:zoom-in;background:var(--deep)}
-.g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;aspect-ratio:1}
-.g-item:nth-child(3),.g-item:nth-child(7){aspect-ratio:1/1.3}
-.g-item:hover img{transform:scale(1.08)}
-.g-over{position:absolute;inset:0;background:rgba(10,2,0,0);transition:background .3s;display:flex;align-items:flex-end;padding:12px}
-.g-item:hover .g-over{background:rgba(10,2,0,.5)}
-.g-cap{font-family:'Cormorant Garamond',serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .3s;font-style:italic}
-.g-item:hover .g-cap{opacity:1}
-.lb{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.97);align-items:center;justify-content:center;padding:20px}
-.lb.open{display:flex}
-.lb img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:2px}
-.lb-close{position:absolute;top:16px;right:20px;font-size:2rem;color:var(--cream);background:none;border:none;cursor:pointer;line-height:1}
-
-/* ═══ INSTRUCTORS ═══ */
-.inst-grid{display:grid;gap:18px;margin-top:48px;grid-template-columns:1fr 1fr}
-@media(min-width:700px){.inst-grid{grid-template-columns:repeat(4,1fr)}}
-.inst-card{background:var(--card);overflow:hidden;transition:transform .3s;border:1px solid rgba(212,160,23,.08)}
-.inst-card:hover{transform:translateY(-4px);border-color:rgba(212,160,23,.2)}
-.inst-img-wrap{width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--deep)}
-.inst-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.inst-card:hover .inst-img-wrap img{transform:scale(1.05)}
-.inst-body{padding:16px 14px;border-top:2px solid rgba(232,117,26,.25)}
-.inst-name{font-family:'Yeseva One',serif;font-size:.95rem;color:var(--cream);margin-bottom:2px}
-.inst-hindi{font-family:'Tiro Devanagari Hindi',serif;font-size:.7rem;color:var(--gold);margin-bottom:6px;opacity:.8}
-.inst-role{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);margin-bottom:7px;font-weight:400}
-.inst-bio{font-size:.77rem;color:var(--muted);line-height:1.6;font-weight:300}
-
-/* ═══ SCHEDULE ═══ */
-.tab-row{display:flex;overflow-x:auto;border-bottom:1px solid rgba(212,160,23,.12);margin-bottom:28px;scrollbar-width:none;-ms-overflow-style:none}
-.tab-row::-webkit-scrollbar{display:none}
-.tab{font-family:'Cormorant Garamond',serif;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding:11px 18px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s,border-color .2s}
-.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
-.tab:hover:not(.on){color:var(--cream)}
-.sched-list{display:flex;flex-direction:column;gap:2px}
-.srow{display:grid;align-items:center;gap:10px;padding:16px 18px;background:var(--card);grid-template-columns:68px 1fr auto;transition:background .2s}
-.srow:hover{background:rgba(212,160,23,.04)}
-@media(min-width:580px){.srow{grid-template-columns:76px 1fr 96px auto}}
-.s-time{font-family:'Yeseva One',serif;font-size:1rem;color:var(--bright-gold);letter-spacing:.02em}
-.s-title{font-family:'Yeseva One',serif;font-size:.88rem;color:var(--cream)}
-.s-by{font-size:.73rem;color:var(--muted);font-weight:300;margin-top:2px;font-family:'Cormorant Garamond',serif;font-style:italic}
-.s-lvl{display:none}
-@media(min-width:580px){.s-lvl{display:inline-block;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron);border:1px solid rgba(232,117,26,.28);padding:3px 8px}}
-.s-book{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--black);background:linear-gradient(135deg,var(--saffron),var(--gold));padding:8px 13px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:opacity .2s;white-space:nowrap}
-.s-book:hover{opacity:.85}
-.s-full{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 13px;border:1px solid rgba(212,160,23,.15);white-space:nowrap}
-
-/* ═══ TESTIMONIALS ═══ */
-.t-grid{display:grid;gap:14px;margin-top:48px;grid-template-columns:1fr}
-@media(min-width:580px){.t-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:860px){.t-grid{grid-template-columns:repeat(3,1fr)}}
-.t-card{background:var(--card);padding:28px 22px;border-top:2px solid rgba(212,160,23,.22);position:relative}
-.t-qmark{font-family:'Yeseva One',serif;font-size:4rem;color:var(--gold);opacity:.13;position:absolute;top:4px;right:16px;line-height:1}
-.t-stars{color:var(--saffron);font-size:.8rem;letter-spacing:2px;margin-bottom:11px}
-.t-text{font-family:'Cormorant Garamond',serif;font-size:.97rem;font-style:italic;color:var(--cream);line-height:1.74;margin-bottom:16px;font-weight:400}
-.t-author{font-size:.67rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:400}
-
-/* ═══ PRICING ═══ */
-.p-grid{display:grid;gap:14px;margin-top:48px;grid-template-columns:1fr}
-@media(min-width:580px){.p-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:860px){.p-grid{grid-template-columns:repeat(3,1fr)}}
-.p-card{background:var(--card);padding:36px 26px;position:relative;transition:transform .3s;border:1px solid rgba(212,160,23,.08)}
-.p-card:hover{transform:translateY(-5px);border-color:rgba(212,160,23,.2)}
-.p-card.feat{background:linear-gradient(145deg,rgba(107,15,26,.6),rgba(30,15,4,.8));border:1px solid rgba(212,160,23,.3)}
-.feat-tag{position:absolute;top:0;right:0;font-family:'Cormorant Garamond',serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(90deg,var(--saffron),var(--gold));color:var(--black);padding:6px 14px;font-weight:600}
-.p-plan{font-family:'Cormorant Garamond',serif;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:400}
-.p-price{font-family:'Yeseva One',serif;font-size:3.2rem;color:var(--cream);line-height:1;letter-spacing:.02em}
-.p-per{font-size:.74rem;color:var(--muted);margin-bottom:24px;font-weight:300}
-.p-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
-.p-feats li{font-size:.84rem;color:var(--muted);display:flex;gap:9px;align-items:flex-start;font-weight:300}
-.p-feats li::before{content:'◆';color:var(--saffron);flex-shrink:0;font-size:.5rem;margin-top:4px}
-.p-btn{display:block;text-align:center;padding:12px;font-size:.73rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .2s;font-family:'DM Sans',sans-serif}
-.p-btn-ol{border:1px solid rgba(212,160,23,.35);color:var(--gold)}
-.p-btn-ol:hover{background:var(--gold);color:var(--black)}
-.p-btn-fl{background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--black)}
-.p-btn-fl:hover{opacity:.88;transform:translateY(-1px)}
-
-/* ═══ MAP ═══ */
-.map-grid{display:grid;gap:44px;align-items:start;grid-template-columns:1fr}
-@media(min-width:760px){.map-grid{grid-template-columns:1fr 1fr}}
-.map-frame-wrap{border-radius:3px;overflow:hidden;border:1px solid rgba(212,160,23,.14);box-shadow:0 20px 60px rgba(0,0,0,.55);width:100%;height:420px}
-.map-frame-wrap iframe{width:100%;height:100%;border:0;display:block;filter:sepia(30%) hue-rotate(-10deg) contrast(1.05)}
-.info-block{margin-bottom:20px}
-.info-lbl{font-family:'Cormorant Garamond',serif;font-size:.65rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:400}
-.info-val{font-size:.92rem;color:var(--cream);line-height:1.65;font-weight:300}
-.info-val a{color:var(--saffron);text-decoration:none}
-.info-val a:hover{text-decoration:underline}
-.hours-g{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
-.h-day{font-size:.79rem;color:var(--muted);font-weight:300}
-.h-time{font-size:.79rem;color:var(--sand);font-weight:300}
-.map-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-
-/* ═══ CTA BANNER ═══ */
-.cta-banner{
-  padding:80px 22px;text-align:center;
-  background:linear-gradient(135deg,rgba(107,15,26,.5),rgba(30,8,2,.7)),
-  url('https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=1200&q=60') center/cover no-repeat;
-  position:relative;overflow:hidden;
-}
-.cta-banner::before{content:'';position:absolute;inset:0;background:rgba(10,2,0,.72)}
-.cta-inner{position:relative;z-index:2}
-.cta-banner h2{margin-bottom:14px}
-.cta-banner p{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;color:var(--sand);margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.75}
-.cta-note{font-size:.7rem;color:var(--muted);margin-top:12px;font-weight:300}
-
-/* ═══ FOOTER ═══ */
-footer{background:var(--black);border-top:1px solid rgba(212,160,23,.1);padding:52px 22px 28px}
-.foot-grid{display:grid;gap:30px;grid-template-columns:1fr 1fr;margin-bottom:34px}
-@media(min-width:700px){.foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}}
-.f-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.f-logo-en{font-family:'Yeseva One',serif;font-size:1.45rem;color:var(--cream);letter-spacing:.1em}
-.f-logo-hi{font-family:'Tiro Devanagari Hindi',serif;font-size:.8rem;color:var(--gold);letter-spacing:.05em}
-.f-tag{font-family:'Cormorant Garamond',serif;font-size:.84rem;font-style:italic;color:var(--muted);line-height:1.65;max-width:220px}
-.f-head{font-family:'Cormorant Garamond',serif;font-size:.63rem;letter-spacing:.28em;text-transform:uppercase;color:var(--saffron);margin-bottom:14px;font-weight:400}
-.f-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.f-list a{font-size:.81rem;color:var(--muted);text-decoration:none;font-weight:300;transition:color .2s}
-.f-list a:hover{color:var(--gold)}
-.social-row{display:flex;gap:10px;margin-top:14px}
-.soc{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,160,23,.28);color:var(--gold);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.95rem;transition:all .2s}
-.soc:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
-.foot-bottom{padding-top:22px;border-top:1px solid rgba(212,160,23,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.foot-bottom p{font-size:.68rem;color:var(--muted);font-weight:300}
-
-/* ═══ REVEAL ═══ */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
-.rv.up{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-/* ═══ GENERAL BUTTONS ═══ */
-.btn{display:inline-block;padding:13px 28px;font-size:.77rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
-.btn-fill{background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--black)}
-.btn-fill:hover{opacity:.88;transform:translateY(-1px)}
-.btn-ghost{border:1px solid rgba(212,160,23,.4);color:var(--cream)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+    /* --- hero section (legendary upgrade) --- */
+    .hero{
+      min-height:100svh;display:flex;align-items:center;position:relative;
+      overflow:hidden;padding:0 5%;
+    }
+    .hero-backdrop{
+      position:absolute;inset:0;z-index:-3;
+      background:radial-gradient(ellipse at 70% 50%,#4a1f0a,#100600);
+    }
+    .hero-video-bg{
+      position:absolute;inset:0;z-index:-2;
+      video{width:100%;height:100%;object-fit:cover;opacity:0.25;filter:sepia(40%)}
+    }
+    .hero-pattern-overlay{
+      position:absolute;inset:0;z-index:-1;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="1.5" fill="%23eab308" opacity="0.15"/><circle cx="8" cy="8" r="2" fill="%23f97316" opacity="0.1"/></svg>');
+      background-size:40px 40px;
+    }
+    .hero-content{
+      max-width:800px;z-index:2;animation: heroGlow 2s ease-out;
+    }
+    @keyframes heroGlow{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+    .hero-tag{
+      font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:6px;text-transform:uppercase;
+      color:#eab308;margin-bottom:1rem;display:flex;align-items:center;gap:12px;
+    }
+    .hero-tag-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,#eab308)}
+    .hero-hindi{font-family:'Tiro Devanagari Hindi',serif;font-size:1.3rem;color:#fbbf24;margin-bottom:0.5rem}
+    .hero-title{
+      font-family:'Yeseva One',serif;font-size:clamp(3rem,10vw,6rem);line-height:1;color:#fff6e5;
+      text-shadow:0 0 30px #f97316, 0 10px 30px black;
+    }
+    .hero-title-italic{
+      font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+      font-size:clamp(2.5rem,8vw,5rem);color:#fbbf24;display:block;
+    }
+    .hero-desc{
+      font-size:1.1rem;color:#e6d5c0;max-width:550px;margin:2rem 0 2.5rem;
+      border-left:3px solid #eab308;padding-left:1.5rem;
+    }
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+    .btn-primary{
+      background:linear-gradient(145deg,#f97316,#eab308);border:none;padding:14px 38px;
+      border-radius:40px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+      color:#1a0c04;box-shadow:0 10px 25px #f97316;transition:0.2s;
+    }
+    .btn-primary:hover{transform:scale(1.05);box-shadow:0 15px 35px #eab308}
+    .btn-outline{
+      background:transparent;border:1.5px solid #eab308;padding:14px 38px;
+      border-radius:40px;color:#f5e6d3;font-weight:500;letter-spacing:1.5px;
+      transition:0.2s;backdrop-filter:blur(8px);
+    }
+    .btn-outline:hover{background:#eab308;color:#1a0c04;border-color:#f97316}
 </style>
 </head>
-<body>
+<body><div class="orb orb1"></div><div class="orb orb2"></div><div class="pattern-lotus"></div>
 
-<!-- ═══ NAV ═══ -->
+<!-- navigation -->
 <nav>
-  <a href="#" class="logo-wrap">
-    <!-- Lotus SVG icon -->
-    <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 30C18 30 6 22 6 14C6 10 10 7 14 9C14 9 16 4 18 4C20 4 22 9 22 9C26 7 30 10 30 14C30 22 18 30 18 30Z" fill="none" stroke="#d4a017" stroke-width="1.2"/>
-      <path d="M18 30C18 30 12 20 12 14C12 11 15 9 18 11C21 9 24 11 24 14C24 20 18 30 18 30Z" fill="rgba(232,117,26,0.3)" stroke="#e8751a" stroke-width="1"/>
-      <circle cx="18" cy="17" r="2.5" fill="#d4a017"/>
-    </svg>
-    <div class="logo-text">
-      <span class="logo-en">NRITYA</span>
-      <span class="logo-hi">नृत्य अकादमी</span>
-    </div>
+  <a href="#" class="nav-logo">
+    <svg class="lotus-svg" viewBox="0 0 40 40" fill="none"><path d="M20 30 L8 16 L14 8 L20 12 L26 8 L32 16 L20 30Z" fill="url(#grad)" stroke="#eab308" stroke-width="1.2"/><defs><linearGradient id="grad" x1="8" y1="8" x2="32" y2="30"><stop stop-color="#f97316"/><stop offset="1" stop-color="#eab308"/></linearGradient></defs></svg>
+    <div><span class="logo-text">NRITYA</span><div class="logo-hindi">नृत्य अकादमी</div></div>
   </a>
-  <div class="desk-links">
-    <a href="#classes">Classes</a>
-    <a href="#instructors">Gurus</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#location">Location</a>
+  <div class="nav-links">
+    <a href="#classes">Classes</a><a href="#gurus">Gurus</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#pricing">Pricing</a>
   </div>
-  <div class="nav-right">
-    <a href="tel:+912225550192" class="nav-tel">+91 22 5550 192</a>
-    <a href="#pricing" class="nav-cta">Join Free</a>
-    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="#contact" class="nav-cta">Free Trial</a>
+    <button class="burger" id="burgerBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="mob-menu" id="mobMenu">
-  <a href="#classes"     onclick="closeMenu()">Classes</a>
-  <a href="#instructors" onclick="closeMenu()">Gurus</a>
-  <a href="#schedule"    onclick="closeMenu()">Schedule</a>
-  <a href="#gallery"     onclick="closeMenu()">Gallery</a>
-  <a href="#pricing"     onclick="closeMenu()">Pricing</a>
-  <a href="#location"    onclick="closeMenu()">Location</a>
-</div>
-
-<!-- ═══ HERO ═══ -->
-<section class="hero">
-  <div class="hero-bg-base"></div>
-  <div class="hero-pattern"></div>
-  <div class="hero-main-img"></div>
-  <div class="hero-glow"></div>
-  <div class="diya diya1"></div>
-  <div class="diya diya2"></div>
-  <div class="diya diya3"></div>
-
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#classes" onclick="toggleMenu()">Classes</a>
+  <a href="#gurus" onclick="toggleMenu()">Gurus</a>
+  <a href="#schedule" onclick="toggleMenu()">Schedule</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+</div><!-- hero -->
+<section class="hero" id="home">
+  <div class="hero-backdrop"></div>
+  <div class="hero-video-bg"><video autoplay muted loop playsinline><source src="https://assets.mixkit.co/videos/34286/34286-720.mp4" type="video/mp4"></video></div>
+  <div class="hero-pattern-overlay"></div>
+  <div class="diya diya1"></div><div class="diya diya2"></div><div class="diya diya3"></div>
   <div class="hero-content">
-    <div class="hero-tag">
-      <span class="hero-tag-dot"></span>
-      Est. 1998 · Mumbai, India
-    </div>
+    <div class="hero-tag"><span class="hero-tag-line"></span>Est. 1998 · Mumbai</div>
     <div class="hero-hindi">नृत्य से जीवन, लय से आत्मा</div>
-    <h1>
-      Where Movement<br>
-      <span class="h1-italic">Becomes Divine.</span>
-    </h1>
-    <div class="hero-ornament">
-      <div class="orn-line"></div>
-      <span class="orn-sym">✦</span>
-      <div class="orn-line"></div>
-    </div>
-    <p class="hero-sub">India's premier classical and contemporary dance academy — where ancient traditions meet expressive freedom, and every student discovers the art within.</p>
+    <h1 class="hero-title">Where Movement<br><span class="hero-title-italic">Becomes Divine</span></h1>
+    <p class="hero-desc">India's premier classical and contemporary dance academy — where ancient traditions meet expressive freedom, and every student discovers the art within.</p>
     <div class="hero-btns">
       <a href="#pricing" class="btn-primary">Claim Free Class</a>
-      <a href="#classes" class="btn-secondary">Explore Styles</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="stat-n">3,200<span>+</span></span>
-        <span class="stat-l">Students</span>
-      </div>
-      <div class="hero-stat">
-        <span class="stat-n">22</span>
-        <span class="stat-l">Dance Styles</span>
-      </div>
-      <div class="hero-stat">
-        <span class="stat-n">26</span>
-        <span class="stat-l">Years Legacy</span>
-      </div>
-      <div class="hero-stat" style="display:none" id="stat4">
-        <span class="stat-n">48</span>
-        <span class="stat-l">Gurus</span>
-      </div>
+      <a href="#classes" class="btn-outline">Explore Styles</a>
     </div>
   </div>
+  <div class="scroll-down"><span>Scroll</span><div class="scroll-line"></div></div>
+</section><!-- marquee -->
+<div class="marquee"><div class="marquee-track">
+  <span>Bharatanatyam</span><span>Kathak</span><span>Odissi</span><span>Kuchipudi</span><span>Bollywood</span><span>Mohiniyattam</span><span>Garba</span><span>Lavani</span>
+  <span>Bharatanatyam</span><span>Kathak</span><span>Odissi</span><span>Kuchipudi</span><span>Bollywood</span><span>Mohiniyattam</span><span>Garba</span><span>Lavani</span>
+</div></div>
 
-  <!-- Floating style chips -->
-  <div class="hero-chips">
-    <div class="chip"><span class="chip-dot"></span>Bharatanatyam</div>
-    <div class="chip"><span class="chip-dot"></span>Kathak</div>
-    <div class="chip"><span class="chip-dot"></span>Odissi</div>
-    <div class="chip"><span class="chip-dot"></span>Bollywood</div>
-    <div class="chip"><span class="chip-dot"></span>Kuchipudi</div>
+<!-- classes -->
+<section class="section" id="classes">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Our Disciplines</div>
+    <h2>Ancient forms, <em>living art</em></h2>
+    <div class="class-grid">
+      <div class="class-card reveal"><div class="class-num">01</div><div class="class-hindi">भरतनाट्यम्</div><div class="class-title">Bharata<em>natyam</em></div><div class="class-desc">2,000-year-old temple dance from Tamil Nadu, blending rhythm, expression and devotion.</div><div class="class-meta"><span>90 min</span><span>8 students max</span></div></div>
+      <div class="class-card reveal delay-1"><div class="class-num">02</div><div class="class-hindi">कथक</div><div class="class-title"><em>Kathak</em></div><div class="class-desc">North Indian storytelling with spins, footwork, and grace.</div><div class="class-meta"><span>75 min</span><span>10 max</span></div></div>
+      <div class="class-card reveal delay-2"><div class="class-num">03</div><div class="class-hindi">ओडिसी</div><div class="class-title"><em>Odissi</em></div><div class="class-desc">Sculptural, lyrical dance from Odisha, known for tribhangi posture.</div><div class="class-meta"><span>90 min</span><span>8 max</span></div></div>
+      <div class="class-card reveal"><div class="class-num">04</div><div class="class-hindi">बॉलीवुड</div><div class="class-title">Bollywood <em>Fusion</em></div><div class="class-desc">High-energy, expressive, blending classical with modern film styles.</div><div class="class-meta"><span>60 min</span><span>16 max</span></div></div>
+      <div class="class-card reveal delay-1"><div class="class-num">05</div><div class="class-hindi">कुचिपुड़ी</div><div class="class-title"><em>Kuchipudi</em></div><div class="class-desc">Dramatic Andhra dance with breathtaking footwork and abhinaya.</div><div class="class-meta"><span>75 min</span><span>10 max</span></div></div>
+      <div class="class-card reveal delay-2"><div class="class-num">06</div><div class="class-hindi">लोक नृत्य</div><div class="class-title">Garba & <em>Folk</em></div><div class="class-desc">Vibrant community celebrations, including Garba, Bhangra, and more.</div><div class="class-meta"><span>60 min</span><span>20 max</span></div></div>
+    </div>
   </div>
-
-  <div class="scroll-cue">
-    <div class="scroll-dot"></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- ═══ MARQUEE ═══ -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="m-item">Bharatanatyam</span>
-    <span class="m-item">Kathak</span>
-    <span class="m-item">Odissi</span>
-    <span class="m-item">Kuchipudi</span>
-    <span class="m-item">Bollywood</span>
-    <span class="m-item">Mohiniyattam</span>
-    <span class="m-item">Manipuri</span>
-    <span class="m-item">Folk</span>
-    <span class="m-item">Garba</span>
-    <span class="m-item">Lavani</span>
-    <span class="m-item">Bharatanatyam</span>
-    <span class="m-item">Kathak</span>
-    <span class="m-item">Odissi</span>
-    <span class="m-item">Kuchipudi</span>
-    <span class="m-item">Bollywood</span>
-    <span class="m-item">Mohiniyattam</span>
-    <span class="m-item">Manipuri</span>
-    <span class="m-item">Folk</span>
-    <span class="m-item">Garba</span>
-    <span class="m-item">Lavani</span>
-  </div>
-</div>
-
-<!-- ═══ VIDEO ═══ -->
-<section class="sec sec-deep" id="video">
-  <div class="video-header rv">
-    <div class="eyebrow" style="justify-content:center">Studio Life</div>
+</section><!-- video -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Studio Life</div>
     <h2>See us in <em>motion</em></h2>
-    <p>Step inside Nritya — watch our classes, meet our community, feel the sacred energy of Indian classical dance.</p>
-  </div>
-  <div class="video-wrap rv d1">
-    <div class="video-player" onclick="openVideo()">
-      <div class="v-thumb"></div>
-      <div class="v-grad"></div>
-      <div class="play-ring">
-        <div class="play-fill">
-          <div class="play-tri"></div>
-        </div>
-      </div>
-      <span class="v-badge">Academy Showcase 2024</span>
+    <div class="video-wrapper" onclick="openVideoModal()">
+      <img class="video-thumb" src="https://images.unsplash.com/photo-1604184927215-b83aeda759e5?w=1200&q=85" alt="dance">
+      <div class="play-button"><i class="fas fa-play"></i></div>
+      <span class="video-badge">Academy Showcase 2024</span>
     </div>
   </div>
 </section>
-<div class="vmodal" id="vmodal" onclick="closeVideo(event)">
-  <div class="vmodal-inner">
-    <button class="vclose" onclick="closeVideo()">&#x2715;</button>
-    <iframe id="vframe" src="" allowfullscreen allow="autoplay"></iframe>
-  </div>
+<div class="vmodal" id="videoModal" onclick="closeVideoModal(event)">
+  <div class="vmodal-content"><iframe id="videoFrame" src="" allowfullscreen></iframe><button class="vclose" onclick="closeVideoModal()">✕</button></div>
 </div>
 
-<!-- ═══ CLASSES ═══ -->
-<section class="sec" id="classes">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:44px">
+<!-- gallery -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Photo Gallery</div>
+    <h2>Life at <em>Nritya</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=600&q=80" loading="lazy"><div class="gallery-caption">Classical Dance</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" loading="lazy"><div class="gallery-caption">Studio Class</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80" loading="lazy"><div class="gallery-caption">Contemporary</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" loading="lazy"><div class="gallery-caption">Performance</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80" loading="lazy"><div class="gallery-caption">Annual Recital</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=600&q=80" loading="lazy"><div class="gallery-caption">Our Studio</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1545959570-a94084071b5d?w=600&q=80" loading="lazy"><div class="gallery-caption">Community</div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508700115892-45b7b0b7b4b4?w=600&q=80" loading="lazy"><div class="gallery-caption">Contemporary Flow</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- instructors -->
+<section class="section" id="gurus">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Our Gurus</div>
+    <h2>Masters of the <em>sacred arts</em></h2>
+    <div class="instructor-grid">
+      <div class="instructor-card"><img class="instructor-img" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80"><div class="instructor-info"><div class="instructor-name">Guru Lakshmi Devi</div><div class="instructor-role">Bharatanatyam</div><div class="instructor-bio">Kalakshetra alumna, 30+ years on national stage.</div></div></div>
+      <div class="instructor-card"><img class="instructor-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"><div class="instructor-info"><div class="instructor-name">Pandit Rajan Mishra</div><div class="instructor-role">Kathak</div><div class="instructor-bio">Lucknow Gharana, performed at Royal Albert Hall.</div></div></div>
+      <div class="instructor-card"><img class="instructor-img" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80"><div class="instructor-info"><div class="instructor-name">Dr. Priya Nair</div><div class="instructor-role">Odissi</div><div class="instructor-bio">PhD in Dance Theory, featured choreographer.</div></div></div>
+      <div class="instructor-card"><img class="instructor-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80"><div class="instructor-info"><div class="instructor-name">Vikram Shah</div><div class="instructor-role">Bollywood</div><div class="instructor-bio">Choreographer for 40+ films, trained thousands.</div></div></div>
+    </div>
+  </div>
+</section><!-- schedule -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>This Week</div>
+    <h2>Class <em>Schedule</em></h2>
+    <div class="tab-row" id="tabRow">
+      <button class="tab active" onclick="switchDay('Mon')">Mon</button>
+      <button class="tab" onclick="switchDay('Tue')">Tue</button>
+      <button class="tab" onclick="switchDay('Wed')">Wed</button>
+      <button class="tab" onclick="switchDay('Thu')">Thu</button>
+      <button class="tab" onclick="switchDay('Fri')">Fri</button>
+      <button class="tab" onclick="switchDay('Sat')">Sat</button>
+    </div>
+    <div id="scheduleContainer"></div>
+  </div>
+</section>
+
+<!-- testimonials -->
+<section class="section">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Testimonials</div>
+    <h2>Heard from our <em>community</em></h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="testimonial-text">"Nritya transformed my daughter's life. Guru Lakshmi Devi's teaching is pure grace."</div><div class="testimonial-author">— Meera Krishnamurthy</div></div>
+      <div class="testimonial-card"><div class="testimonial-text">"Six months later I performed at Mumbai Dance Festival. Unbelievable."</div><div class="testimonial-author">— Arjun Mehta</div></div>
+      <div class="testimonial-card"><div class="testimonial-text">"The Bollywood fusion class is pure joy — you feel like a star."</div><div class="testimonial-author">— Ananya Singh</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- pricing -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="eyebrow"><span class="eyebrow-line"></span>Membership</div>
+    <h2>Choose your <em>path</em></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card"><div class="pricing-name">Drop-In</div><div class="pricing-price">₹800</div><div class="pricing-desc">per single class</div><div class="pricing-feature"><i class="fas fa-check"></i>Any class</div><div class="pricing-feature"><i class="fas fa-check"></i>Online booking</div><div class="pricing-feature"><i class="fas fa-check"></i>No commitment</div><button class="pricing-btn">Book Now</button></div>
+      <div class="pricing-card popular"><span class="popular-tag">Most Popular</span><div class="pricing-name">Monthly Unlimited</div><div class="pricing-price">₹4,200</div><div class="pricing-desc">per month · cancel anytime</div><div class="pricing-feature"><i class="fas fa-check"></i>Unlimited classes</div><div class="pricing-feature"><i class="fas fa-check"></i>Priority booking</div><div class="pricing-feature"><i class="fas fa-check"></i>1 guest pass</div><button class="pricing-btn">Start Today</button></div>
+      <div class="pricing-card"><div class="pricing-name">10-Class Pack</div><div class="pricing-price">₹6,500</div><div class="pricing-desc">₹650/class · valid 6 months</div><div class="pricing-feature"><i class="fas fa-check"></i>Use at your own pace</div><div class="pricing-feature"><i class="fas fa-check"></i>Any style</div><div class="pricing-feature"><i class="fas fa-check"></i>Shareable</div><button class="pricing-btn">Buy Pack</button></div>
+    </div>
+  </div>
+</section><!-- map & contact -->
+<section class="section" id="contact">
+  <div class="container map-section">
     <div>
-      <div class="eyebrow rv">Our Disciplines</div>
-      <h2 class="rv d1">Ancient forms, <em>living art</em></h2>
+      <div class="eyebrow"><span class="eyebrow-line"></span>Find Us</div>
+      <h2>Visit our <em>academy</em></h2>
+      <div style="margin:20px 0"><strong style="color:#eab308">Address:</strong><br>42 Bandra West, Linking Road, Mumbai 400050</div>
+      <div style="margin:20px 0"><strong style="color:#eab308">Contact:</strong><br>+91 22 5550 192<br>namaste@nritya.in</div>
+      <div style="margin:20px 0"><strong style="color:#eab308">Hours:</strong><br>Mon–Fri 6am–9:30pm · Sat 7am–8pm · Sun 8am–5pm</div>
+      <a href="https://maps.google.com/?q=Bandra+West+Mumbai" class="btn-primary" style="display:inline-block;margin-top:20px">Open in Maps</a>
     </div>
-    <a href="#schedule" class="btn btn-fill rv d2">View Schedule</a>
-  </div>
-  <div class="class-grid">
-    <div class="class-card rv">
-      <div class="cc-num">01</div>
-      <div class="cc-hindi">भरतनाट्यम्</div>
-      <div class="cc-tag">Classical · All Levels</div>
-      <div class="cc-name">Bharata<em>natyam</em></div>
-      <p class="cc-desc">The mother of all Indian classical dances. Rooted in Tamil Nadu's temple traditions, this 2,000-year-old form unites rhythm, expression, and devotion.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>90 min</strong> session</div>
-        <div class="cc-meta"><strong>8</strong> max</div>
-      </div>
-    </div>
-    <div class="class-card rv d1">
-      <div class="cc-num">02</div>
-      <div class="cc-hindi">कथक</div>
-      <div class="cc-tag">Classical · All Levels</div>
-      <div class="cc-name"><em>Kathak</em> Nritya</div>
-      <p class="cc-desc">Spinning, storytelling, and sublime footwork from North India. A dance of poets and poets — where Persian grace meets Hindu devotion.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>75 min</strong> session</div>
-        <div class="cc-meta"><strong>10</strong> max</div>
-      </div>
-    </div>
-    <div class="class-card rv d2">
-      <div class="cc-num">03</div>
-      <div class="cc-hindi">ओडिसी</div>
-      <div class="cc-tag">Classical · Intermediate</div>
-      <div class="cc-name"><em>Odissi</em></div>
-      <p class="cc-desc">Fluid, lyrical, deeply sculptural — Odissi brings the ancient temple carvings of Odisha to life. Known for its tribhangi posture and graceful transitions.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>90 min</strong> session</div>
-        <div class="cc-meta"><strong>8</strong> max</div>
-      </div>
-    </div>
-    <div class="class-card rv">
-      <div class="cc-num">04</div>
-      <div class="cc-hindi">बॉलीवुड</div>
-      <div class="cc-tag">Contemporary · All Levels</div>
-      <div class="cc-name">Bollywood <em>Fusion</em></div>
-      <p class="cc-desc">High energy, expressive, joyful. Drawing from classical forms and modern film choreography — the dance that unites all of India.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>60 min</strong> session</div>
-        <div class="cc-meta"><strong>16</strong> max</div>
-      </div>
-    </div>
-    <div class="class-card rv d1">
-      <div class="cc-num">05</div>
-      <div class="cc-hindi">कुचिपुड़ी</div>
-      <div class="cc-tag">Classical · Intermediate</div>
-      <div class="cc-name"><em>Kuchipudi</em></div>
-      <p class="cc-desc">Dynamic and dramatic — from Andhra Pradesh, Kuchipudi features breathtaking footwork and expressive abhinaya that brings epic stories alive.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>75 min</strong> session</div>
-        <div class="cc-meta"><strong>10</strong> max</div>
-      </div>
-    </div>
-    <div class="class-card rv d2">
-      <div class="cc-num">06</div>
-      <div class="cc-hindi">लोक नृत्य</div>
-      <div class="cc-tag">Folk · All Levels</div>
-      <div class="cc-name">Garba &amp; <em>Folk</em></div>
-      <p class="cc-desc">Vibrant, colourful, community-centred. Garba, Bhangra, and regional folk styles that celebrate India's diverse cultural mosaic with pure joy.</p>
-      <div class="cc-foot">
-        <div class="cc-meta"><strong>60 min</strong> session</div>
-        <div class="cc-meta"><strong>20</strong> max</div>
-      </div>
-    </div>
+    <div class="map-frame"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.3!2d72.8296!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9c676018b43%3A0x75f29a4205098f28!2sBandra+West%2C+Mumbai%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy"></iframe></div>
   </div>
 </section>
 
-<!-- ═══ GALLERY ═══ -->
-<section class="sec sec-deep" id="gallery">
-  <div class="eyebrow rv">Photo Gallery</div>
-  <h2 class="rv d1">Life at <em>Nritya</em></h2>
-  <div class="gallery-grid">
-    <div class="g-item rv" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1604184927215-b83aeda759e5?w=600&q=80" alt="Bharatanatyam" loading="lazy">
-      <div class="g-over"><span class="g-cap">Bharatanatyam</span></div>
-    </div>
-    <div class="g-item rv d1" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=600&q=80" alt="Classical Dance" loading="lazy">
-      <div class="g-over"><span class="g-cap">Classical Dance</span></div>
-    </div>
-    <div class="g-item rv d2" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80" alt="Studio Class" loading="lazy">
-      <div class="g-over"><span class="g-cap">Studio Class</span></div>
-    </div>
-    <div class="g-item rv d3" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80" alt="Contemporary" loading="lazy">
-      <div class="g-over"><span class="g-cap">Contemporary</span></div>
-    </div>
-    <div class="g-item rv" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80" alt="Performance" loading="lazy">
-      <div class="g-over"><span class="g-cap">Performance</span></div>
-    </div>
-    <div class="g-item rv d1" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&q=80" alt="Recital" loading="lazy">
-      <div class="g-over"><span class="g-cap">Annual Recital</span></div>
-    </div>
-    <div class="g-item rv d2" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=600&q=80" alt="Studio" loading="lazy">
-      <div class="g-over"><span class="g-cap">Our Studio</span></div>
-    </div>
-    <div class="g-item rv d3" onclick="openLB(this)">
-      <img src="https://images.unsplash.com/photo-1545959570-a94084071b5d?w=600&q=80" alt="Community" loading="lazy">
-      <div class="g-over"><span class="g-cap">Community</span></div>
-    </div>
-  </div>
-</section>
-<div class="lb" id="lb" onclick="closeLB()">
-  <button class="lb-close" onclick="closeLB()">&#x2715;</button>
-  <img id="lbImg" src="" alt="">
-</div>
-
-<!-- ═══ INSTRUCTORS / GURUS ═══ -->
-<section class="sec" id="instructors">
-  <div class="eyebrow rv">Our Gurus</div>
-  <h2 class="rv d1">Masters of the <em>sacred arts</em></h2>
-  <div class="inst-grid">
-    <div class="inst-card rv">
-      <div class="inst-img-wrap">
-        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80" alt="Guru Lakshmi Devi" loading="lazy">
-      </div>
-      <div class="inst-body">
-        <div class="inst-name">Guru Lakshmi Devi</div>
-        <div class="inst-hindi">लक्ष्मी देवी</div>
-        <div class="inst-role">Bharatanatyam · Kuchipudi</div>
-        <p class="inst-bio">Trained under Padma Bhushan awardees. 30+ years on national stage. Kalakshetra alumna.</p>
-      </div>
-    </div>
-    <div class="inst-card rv d1">
-      <div class="inst-img-wrap">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Pandit Rajan Mishra" loading="lazy">
-      </div>
-      <div class="inst-body">
-        <div class="inst-name">Pandit Rajan Mishra</div>
-        <div class="inst-hindi">राजन मिश्र</div>
-        <div class="inst-role">Kathak · Lucknow Gharana</div>
-        <p class="inst-bio">Scion of the Lucknow Gharana. Performed at Rashtrapati Bhavan and London's Royal Albert Hall.</p>
-      </div>
-    </div>
-    <div class="inst-card rv d2">
-      <div class="inst-img-wrap">
-        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80" alt="Priya Nair" loading="lazy">
-      </div>
-      <div class="inst-body">
-        <div class="inst-name">Dr. Priya Nair</div>
-        <div class="inst-hindi">प्रिया नायर</div>
-        <div class="inst-role">Odissi · Mohiniyattam</div>
-        <p class="inst-bio">PhD in Dance Theory, BHU. Featured choreographer for Mumbai Dance Festival for 8 consecutive years.</p>
-      </div>
-    </div>
-    <div class="inst-card rv d3">
-      <div class="inst-img-wrap">
-        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Vikram Shah" loading="lazy">
-      </div>
-      <div class="inst-body">
-        <div class="inst-name">Vikram Shah</div>
-        <div class="inst-hindi">विक्रम शाह</div>
-        <div class="inst-role">Bollywood · Folk</div>
-        <p class="inst-bio">Choreographer for 40+ Bollywood films. Trained thousands across India, UAE, and the UK.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ SCHEDULE ═══ -->
-<section class="sec sec-deep" id="schedule">
-  <div class="eyebrow rv">This Week</div>
-  <h2 class="rv d1">Class <em>Schedule</em></h2>
-  <br>
-  <div class="tab-row rv d2" role="tablist">
-    <button class="tab on" onclick="setTab(this,'Mon')">Monday</button>
-    <button class="tab"    onclick="setTab(this,'Tue')">Tuesday</button>
-    <button class="tab"    onclick="setTab(this,'Wed')">Wednesday</button>
-    <button class="tab"    onclick="setTab(this,'Thu')">Thursday</button>
-    <button class="tab"    onclick="setTab(this,'Fri')">Friday</button>
-    <button class="tab"    onclick="setTab(this,'Sat')">Saturday</button>
-  </div>
-  <div class="sched-list rv" id="schedList"></div>
-</section>
-
-<!-- ═══ TESTIMONIALS ═══ -->
-<section class="sec">
-  <div class="eyebrow rv">Testimonials</div>
-  <h2 class="rv d1">Heard from our <em>community</em></h2>
-  <div class="t-grid">
-    <div class="t-card rv">
-      <div class="t-qmark">"</div>
-      <div class="t-stars">★★★★★</div>
-      <p class="t-text">Nritya transformed my daughter's life. Guru Lakshmi Devi's teaching is not just dance — it is devotion, discipline, and pure grace.</p>
-      <div class="t-author">— Meera Krishnamurthy · Parent</div>
-    </div>
-    <div class="t-card rv d1">
-      <div class="t-qmark">"</div>
-      <div class="t-stars">★★★★★</div>
-      <p class="t-text">I had no classical training but joined the Kathak beginners course. Six months later I performed on stage at the Mumbai Dance Festival. Unbelievable.</p>
-      <div class="t-author">— Arjun Mehta · Student since 2023</div>
-    </div>
-    <div class="t-card rv d2">
-      <div class="t-qmark">"</div>
-      <div class="t-stars">★★★★★</div>
-      <p class="t-text">The Bollywood fusion class is pure joy — high energy, incredibly taught, and you walk out feeling like you belong in a Shah Rukh Khan film.</p>
-      <div class="t-author">— Ananya Singh · Student since 2022</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PRICING ═══ -->
-<section class="sec sec-deep" id="pricing">
-  <div class="eyebrow rv">Membership</div>
-  <h2 class="rv d1">Choose your <em>path</em></h2>
-  <div class="p-grid">
-    <div class="p-card rv">
-      <div class="p-plan">Drop-In</div>
-      <div class="p-price">₹800</div>
-      <div class="p-per">per single class</div>
-      <ul class="p-feats">
-        <li>Any class, any Guru</li>
-        <li>Online booking</li>
-        <li>No commitment</li>
-        <li>Guest-friendly</li>
-      </ul>
-      <a href="#" class="p-btn p-btn-ol">Book a Class</a>
-    </div>
-    <div class="p-card feat rv d1">
-      <div class="feat-tag">Most Popular</div>
-      <div class="p-plan">Monthly Unlimited</div>
-      <div class="p-price">₹4,200</div>
-      <div class="p-per">per month · cancel anytime</div>
-      <ul class="p-feats">
-        <li>Unlimited classes</li>
-        <li>Priority booking</li>
-        <li>1 guest pass / month</li>
-        <li>Workshop access</li>
-        <li>Annual recital opportunity</li>
-      </ul>
-      <a href="#" class="p-btn p-btn-fl">Start Today</a>
-    </div>
-    <div class="p-card rv d2">
-      <div class="p-plan">10-Class Pack</div>
-      <div class="p-price">₹6,500</div>
-      <div class="p-per">₹650 per class · valid 6 months</div>
-      <ul class="p-feats">
-        <li>Use at your own pace</li>
-        <li>Any style, any Guru</li>
-        <li>Shareable with family</li>
-        <li>Never expires early</li>
-      </ul>
-      <a href="#" class="p-btn p-btn-ol">Buy Pack</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CTA ═══ -->
-<div class="cta-banner">
-  <div class="cta-inner">
-    <div class="eyebrow rv" style="justify-content:center">Limited Time Offer</div>
-    <h2 class="rv d1">Your first class is <em>free.</em></h2>
-    <p class="rv d2">No experience needed — only the desire to move. Walk in, feel the rhythm, and discover the dancer within you.</p>
-    <div class="rv d3">
-      <a href="#pricing" class="btn btn-fill">Claim Free Class</a>
-      <p class="cta-note">No card required · Cancel anytime</p>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ MAP ═══ -->
-<section class="sec" id="location">
-  <div class="map-grid">
-    <div>
-      <div class="eyebrow rv">Find Us</div>
-      <h2 class="rv d1">Visit our <em>academy</em></h2>
-      <br>
-      <div class="info-block rv d2">
-        <div class="info-lbl">Address</div>
-        <div class="info-val">42 Bandra West, Linking Road<br>Mumbai, Maharashtra 400050<br><a href="https://maps.google.com/?q=Bandra+West+Mumbai" target="_blank" rel="noopener">Get Directions ↗</a></div>
-      </div>
-      <div class="info-block rv d2">
-        <div class="info-lbl">Contact</div>
-        <div class="info-val"><a href="tel:+912225550192">+91 22 5550 192</a><br><a href="mailto:namaste@nritya.in">namaste@nritya.in</a></div>
-      </div>
-      <div class="info-block rv d2">
-        <div class="info-lbl">Academy Hours</div>
-        <div class="info-val">
-          <div class="hours-g">
-            <span class="h-day">Mon – Fri</span><span class="h-time">6:00 AM – 9:30 PM</span>
-            <span class="h-day">Saturday</span><span class="h-time">7:00 AM – 8:00 PM</span>
-            <span class="h-day">Sunday</span><span class="h-time">8:00 AM – 5:00 PM</span>
-          </div>
-        </div>
-      </div>
-      <div class="map-btns rv d3">
-        <a href="https://maps.google.com/?q=Bandra+West+Mumbai" target="_blank" rel="noopener" class="btn btn-fill">Open in Maps</a>
-        <a href="tel:+912225550192" class="btn btn-ghost">Call Us</a>
-      </div>
-    </div>
-    <div class="rv d1">
-      <div class="map-frame-wrap">
-        <iframe
-          title="Nritya Dance Academy location"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.3!2d72.8296!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9c676018b43%3A0x75f29a4205098f28!2sBandra+West%2C+Mumbai%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
+<!-- footer -->
 <footer>
-  <div class="foot-grid">
-    <div>
-      <div class="f-logo-wrap">
-        <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><path d="M18 30C18 30 6 22 6 14C6 10 10 7 14 9C14 9 16 4 18 4C20 4 22 9 22 9C26 7 30 10 30 14C30 22 18 30 18 30Z" fill="none" stroke="#d4a017" stroke-width="1.2"/><path d="M18 30C18 30 12 20 12 14C12 11 15 9 18 11C21 9 24 11 24 14C24 20 18 30 18 30Z" fill="rgba(232,117,26,0.25)" stroke="#e8751a" stroke-width="1"/><circle cx="18" cy="17" r="2.5" fill="#d4a017"/></svg>
-        <div>
-          <div class="f-logo-en">NRITYA</div>
-          <div class="f-logo-hi">नृत्य अकादमी</div>
-        </div>
-      </div>
-      <p class="f-tag">Where ancient tradition meets living expression. Mumbai's premier dance academy since 1998.</p>
-      <div class="social-row">
-        <a href="#" class="soc" aria-label="Instagram">&#9651;</a>
-        <a href="#" class="soc" aria-label="YouTube">&#9654;</a>
-        <a href="#" class="soc" aria-label="Facebook">&#9711;</a>
-        <a href="#" class="soc" aria-label="WhatsApp">&#9632;</a>
-      </div>
-    </div>
-    <div>
-      <div class="f-head">Dance Forms</div>
-      <ul class="f-list">
-        <li><a href="#">Bharatanatyam</a></li>
-        <li><a href="#">Kathak</a></li>
-        <li><a href="#">Odissi</a></li>
-        <li><a href="#">Bollywood</a></li>
-        <li><a href="#">Kuchipudi</a></li>
-        <li><a href="#">Folk & Garba</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="f-head">Academy</div>
-      <ul class="f-list">
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Our Gurus</a></li>
-        <li><a href="#">Schedule</a></li>
-        <li><a href="#">Pricing</a></li>
-        <li><a href="#">Gallery</a></li>
-        <li><a href="#">Events</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="f-head">Contact</div>
-      <ul class="f-list">
-        <li><a href="tel:+912225550192">+91 22 5550 192</a></li>
-        <li><a href="mailto:namaste@nritya.in">namaste@nritya.in</a></li>
-        <li><a href="#">Bandra West, Mumbai</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Terms</a></li>
-      </ul>
-    </div>
+  <div class="footer-grid">
+    <div><div class="footer-logo">NRITYA</div><div class="logo-hindi">नृत्य अकादमी</div><p style="margin:20px 0 0;color:#b8860b">Since 1998 · Mumbai</p></div>
+    <div><h4 style="color:#f97316;margin-bottom:16px">Dance Forms</h4><ul style="list-style:none"><li>Bharatanatyam</li><li>Kathak</li><li>Odissi</li><li>Bollywood</li></ul></div>
+    <div><h4 style="color:#f97316;margin-bottom:16px">Academy</h4><ul style="list-style:none"><li>About Us</li><li>Gurus</li><li>Schedule</li><li>Gallery</li></ul></div>
+    <div><h4 style="color:#f97316;margin-bottom:16px">Connect</h4><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>
   </div>
-  <div class="foot-bottom">
-    <p>© 2025 Nritya Dance Academy. All rights reserved.</p>
-    <p>नृत्यं मनोरंजनं जीवनम् · Dance is Life</p>
-  </div>
+  <div class="footer-bottom"><p>© 2025 Nritya Dance Academy · नृत्यं मनोरंजनं जीवनम्</p></div>
 </footer>
 
 <script>
-/* ── Menu ── */
+// menu toggle
 function toggleMenu(){
-  document.getElementById('burger').classList.toggle('open');
-  document.getElementById('mobMenu').classList.toggle('open');
-  document.body.style.overflow=document.getElementById('mobMenu').classList.contains('open')?'hidden':'';
+  document.getElementById('burgerBtn').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
-function closeMenu(){
-  document.getElementById('burger').classList.remove('open');
-  document.getElementById('mobMenu').classList.remove('open');
-  document.body.style.overflow='';
+// reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => e.isIntersecting && e.target.classList.add('active'));
+}, {threshold:0.1});
+reveals.forEach(r => observer.observe(r));
+
+// video modal
+function openVideoModal(){
+  document.getElementById('videoModal').style.display = 'flex';
+  document.getElementById('videoFrame').src = 'https://www.youtube.com/embed/fJ9rUzIMcZQ?autoplay=1';
+}
+function closeVideoModal(e){
+  if(e && e.target !== document.getElementById('videoModal') && !e.target.classList.contains('vclose')) return;
+  document.getElementById('videoModal').style.display = 'none';
+  document.getElementById('videoFrame').src = '';
 }
 
-/* ── Reveal ── */
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('up')});
-},{threshold:0.08});
-document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
-
-/* ── Video ── */
-function openVideo(){
-  document.getElementById('vframe').src='https://www.youtube.com/embed/fJ9rUzIMcZQ?autoplay=1';
-  document.getElementById('vmodal').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function closeVideo(e){
-  if(e&&e.target!==document.getElementById('vmodal')&&!e.target.classList.contains('vclose'))return;
-  document.getElementById('vframe').src='';
-  document.getElementById('vmodal').classList.remove('open');
-  document.body.style.overflow='';
-}
-
-/* ── Lightbox ── */
-function openLB(item){
-  document.getElementById('lbImg').src=item.querySelector('img').src;
-  document.getElementById('lb').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function closeLB(){
-  document.getElementById('lb').classList.remove('open');
-  document.body.style.overflow='';
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB();closeVideo();}});
-
-/* ── Schedule ── */
-const sched={
-  Mon:[
-    {t:'6:30 AM',c:'Bharatanatyam',i:'Guru Lakshmi Devi',l:'Beginners',full:false},
-    {t:'9:00 AM',c:'Kathak',i:'Pandit Rajan Mishra',l:'All Levels',full:false},
-    {t:'4:00 PM',c:'Bollywood Fusion',i:'Vikram Shah',l:'All Levels',full:true},
-    {t:'6:00 PM',c:'Odissi',i:'Dr. Priya Nair',l:'Intermediate',full:false},
-    {t:'7:30 PM',c:'Garba & Folk',i:'Vikram Shah',l:'All Levels',full:false},
-  ],
-  Tue:[
-    {t:'7:00 AM',c:'Kuchipudi',i:'Guru Lakshmi Devi',l:'Advanced',full:false},
-    {t:'10:00 AM',c:'Bharatanatyam',i:'Guru Lakshmi Devi',l:'Intermediate',full:false},
-    {t:'5:00 PM',c:'Kathak',i:'Pandit Rajan Mishra',l:'Beginners',full:false},
-    {t:'7:00 PM',c:'Bollywood Fusion',i:'Vikram Shah',l:'All Levels',full:false},
-  ],
-  Wed:[
-    {t:'6:30 AM',c:'Odissi',i:'Dr. Priya Nair',l:'All Levels',full:false},
-    {t:'9:00 AM',c:'Garba & Folk',i:'Vikram Shah',l:'Beginners',full:false},
-    {t:'4:30 PM',c:'Bharatanatyam',i:'Guru Lakshmi Devi',l:'Advanced',full:false},
-    {t:'6:30 PM',c:'Kathak',i:'Pandit Rajan Mishra',l:'Intermediate',full:true},
-  ],
-  Thu:[
-    {t:'7:00 AM',c:'Kuchipudi',i:'Guru Lakshmi Devi',l:'All Levels',full:false},
-    {t:'10:00 AM',c:'Bollywood Fusion',i:'Vikram Shah',l:'Beginners',full:false},
-    {t:'5:00 PM',c:'Odissi',i:'Dr. Priya Nair',l:'Advanced',full:false},
-    {t:'7:00 PM',c:'Garba & Folk',i:'Vikram Shah',l:'All Levels',full:false},
-  ],
-  Fri:[
-    {t:'6:30 AM',c:'Bharatanatyam',i:'Guru Lakshmi Devi',l:'All Levels',full:false},
-    {t:'9:00 AM',c:'Kathak',i:'Pandit Rajan Mishra',l:'Advanced',full:false},
-    {t:'4:00 PM',c:'Bollywood Fusion',i:'Vikram Shah',l:'All Levels',full:true},
-    {t:'6:00 PM',c:'Kuchipudi',i:'Guru Lakshmi Devi',l:'Intermediate',full:false},
-    {t:'7:30 PM',c:'Garba & Folk',i:'Vikram Shah',l:'All Levels',full:false},
-  ],
-  Sat:[
-    {t:'8:00 AM',c:'Bharatanatyam',i:'Guru Lakshmi Devi',l:'All Levels',full:false},
-    {t:'10:00 AM',c:'Kathak',i:'Pandit Rajan Mishra',l:'All Levels',full:false},
-    {t:'12:00 PM',c:'Odissi',i:'Dr. Priya Nair',l:'Beginners',full:false},
-    {t:'2:00 PM',c:'Bollywood Fusion',i:'Vikram Shah',l:'All Levels',full:false},
-    {t:'4:00 PM',c:'Garba & Folk',i:'Vikram Shah',l:'All Levels',full:false},
-  ]
+// schedule data
+const sched = {
+  Mon:[{t:'6:30 AM',c:'Bharatanatyam',l:'Beg'},{t:'9:00 AM',c:'Kathak',l:'All'},{t:'4:00 PM',c:'Bollywood',l:'All'},{t:'6:00 PM',c:'Odissi',l:'Int'}],
+  Tue:[{t:'7:00 AM',c:'Kuchipudi',l:'Adv'},{t:'10:00 AM',c:'Bharatanatyam',l:'Int'},{t:'5:00 PM',c:'Kathak',l:'Beg'},{t:'7:00 PM',c:'Bollywood',l:'All'}],
+  Wed:[{t:'6:30 AM',c:'Odissi',l:'All'},{t:'9:00 AM',c:'Garba',l:'Beg'},{t:'4:30 PM',c:'Bharatanatyam',l:'Adv'},{t:'6:30 PM',c:'Kathak',l:'Int'}],
+  Thu:[{t:'7:00 AM',c:'Kuchipudi',l:'All'},{t:'10:00 AM',c:'Bollywood',l:'Beg'},{t:'5:00 PM',c:'Odissi',l:'Adv'},{t:'7:00 PM',c:'Garba',l:'All'}],
+  Fri:[{t:'6:30 AM',c:'Bharatanatyam',l:'All'},{t:'9:00 AM',c:'Kathak',l:'Adv'},{t:'4:00 PM',c:'Bollywood',l:'All'},{t:'6:00 PM',c:'Kuchipudi',l:'Int'}],
+  Sat:[{t:'8:00 AM',c:'Bharatanatyam',l:'All'},{t:'10:00 AM',c:'Kathak',l:'All'},{t:'12:00 PM',c:'Odissi',l:'Beg'},{t:'2:00 PM',c:'Bollywood',l:'All'}]
 };
-function renderSched(day){
-  document.getElementById('schedList').innerHTML=sched[day].map(r=>`
-    <div class="srow">
-      <div class="s-time">${r.t}</div>
-      <div>
-        <div class="s-title">${r.c}</div>
-        <div class="s-by">with ${r.i}</div>
-      </div>
-      <span class="s-lvl">${r.l}</span>
-      ${r.full?'<span class="s-full">Class Full</span>':'<button class="s-book">Book</button>'}
-    </div>`).join('');
+function renderSchedule(day){
+  let html = '';
+  sched[day].forEach(item => {
+    html += `<div class="schedule-row"><span class="schedule-time">${item.t}</span><span class="schedule-title">${item.c}</span><span class="schedule-level">${item.l}</span><button class="schedule-book">Book</button></div>`;
+  });
+  document.getElementById('scheduleContainer').innerHTML = html;
 }
-function setTab(el,day){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  el.classList.add('on');
-  renderSched(day);
+function switchDay(day){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderSchedule(day);
 }
-renderSched('Mon');
-
-/* show 4th stat on wider screens */
-if(window.innerWidth>=480)document.getElementById('stat4').style.display='block';
+renderSchedule('Mon');
 </script>
 </body>
 </html>
